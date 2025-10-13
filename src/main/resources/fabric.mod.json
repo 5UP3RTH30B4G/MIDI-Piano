@@ -16,7 +16,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"midipiano"
+			"midipiano.ExampleMod"
+		],
+		"client": [
+			"midipiano.client.MidiPianoClient"
 		]
 	},
 	"mixins": [

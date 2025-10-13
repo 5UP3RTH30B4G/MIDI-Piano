@@ -1,6 +1,8 @@
 package midipiano;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.item.ItemGroups;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,6 +21,20 @@ public class ExampleMod implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
-		LOGGER.info("Hello Fabric world!");
+		LOGGER.info("MIDI Piano mod initializing...");
+		
+		// Initialize blocks and items
+		ModBlocks.initialize();
+		ModItems.initialize();
+		ModBlockEntities.initialize();
+		
+		// Add items to creative tab
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.REDSTONE).register(content -> {
+			content.add(ModItems.PIANO);
+			content.add(ModItems.GRAND_PIANO);
+			content.add(ModItems.ELECTRIC_PIANO);
+		});
+		
+		LOGGER.info("MIDI Piano mod initialized successfully!");
 	}
 }
